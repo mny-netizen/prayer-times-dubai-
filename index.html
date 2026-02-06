@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namaz Vakitleri - Dubai</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .date-time {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .current-time {
+            text-align: center;
+            font-size: 2rem;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .prayer-times {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .prayer-time {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border-left: 4px solid #e0e0e0;
+        }
+
+        .prayer-time:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .prayer-time.current {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-left: 4px solid #ffd700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        .prayer-time.next {
+            background: #fff4e6;
+            border-left: 4px solid #ff9800;
+        }
+
+        .prayer-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .prayer-time-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .loading {
+            text-align: center;
+            color: #666;
+            font-size: 1.2rem;
+            padding: 40px;
+        }
+
+        .next-prayer-info {
+            text-align: center;
+            margin-top: 25px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 12px;
+            color: #2e7d32;
+        }
+
+        .next-prayer-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .countdown {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1b5e20;
+        }
+
+        .info-note {
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            color: #1565c0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .prayer-name {
+                font-size: 1.2rem;
+            }
+
+            .prayer-time-value {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🕌 Namaz Vakitleri</h1>
+        <div class="date-time" id="dateDisplay"></div>
+        <div class="current-time" id="currentTime"></div>
+        <div id="prayerTimesContainer">
+            <div class="loading">Yükleniyor...</div>
+        </div>
+        <div id="nextPrayerInfo" style="display: none;" class="next-prayer-info">
+            <h3>Sıradaki Vakit</h3>
+            <div class="countdown" id="countdown"></div>
+        </div>
+    </div>
+
+    <script src="prayer-times-serverless.js"></script>
+</body>
+</html>
